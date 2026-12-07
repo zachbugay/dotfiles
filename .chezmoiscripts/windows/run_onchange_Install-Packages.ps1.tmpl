@@ -25,4 +25,8 @@ scoop install {{- range $packages }} {{ . }} {{- end }}
 rustup toolchain install nightly
 
 dprint config update --global
+
+# Install Winget
+winget install --id {{ .distributions.windows.winget.id }}
+
 {{- end }}

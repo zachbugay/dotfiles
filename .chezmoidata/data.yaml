@@ -60,6 +60,7 @@ distributions:
       - "gawk"
       - "gh"
       - "git-credential-manager"
+      - "glazewm"
       - "go"
       - "gsudo"
       - "gzip"
@@ -93,6 +94,9 @@ distributions:
     gitConfig:
       core:
         fileMode: false
+    winget:
+      id:
+        - "glzr-io.zebar"
   darwin:
     brews:
       - "azure-dev"
