@@ -14,19 +14,17 @@
 # Skip Linux.
 .config/systemd/
 # Skip Windows.
+.config/glazewm/
 .config/powershell/
 .config/scoop/
-.config/komorebi/
-.config/whkd/
 {{- else }}
 # Skip macOS.
 .config/aerospace/
 # Skip Windows.
 .config/docker/
+.config/glazewm/
 .config/powershell/
 .config/scoop/
-.config/komorebi/
-.config/whkd/
 {{- end }}
 # Always ignore.
 .DS_Store
