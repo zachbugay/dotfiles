@@ -9,7 +9,7 @@ enum PathType{
 class EnvironmentVariablePathEntry {
   [string]$Key
   [string]$Value
-  [PathType[]]$PathType
+  [PathType]$PathType
 
   EnvironmentVariablePathEntry([string]$Key, [string]$Value, [PathType[]]$PathType) {
     $this.Key      = $Key
@@ -45,8 +45,9 @@ $myEnvironmentVariables = @(
   [EnvironmentVariablePathEntry]::new('COPILOT_HOME', [System.IO.Path]::Combine($userProfile, '.config', 'copilot'), [PathType]::Directory)
   [EnvironmentVariablePathEntry]::new('DOCKER_CONFIG', [System.IO.Path]::Combine($userProfile, '.config', 'docker'), [PathType]::Directory)
   [EnvironmentVariablePathEntry]::new('DPRINT_CONFIG_DIR', [System.IO.Path]::Combine($userProfile, '.config', 'dprint'), [PathType]::Directory)
-  [EnvironmentVariablePathEntry]::new('EDITOR', 'nvim', [PathType]::File)
-  [EnvironmentVariablePathEntry]::new('KUBE_EDITOR', 'nvim', [PathType]::File)
+  [EnvironmentVariablePathEntry]::new('EDITOR', 'nvim', [PathType]::Other)
+  [EnvironmentVariablePathEntry]::new('GLAZEWM_CONFIG_PATH', [System.IO.Path]::Combine($userProfile, '.config', 'glazewm', 'config.yaml'), [PathType]::File)
+  [EnvironmentVariablePathEntry]::new('KUBE_EDITOR', 'nvim', [PathType]::Other)
   [EnvironmentVariablePathEntry]::new('KOMOREBI_CONFIG_HOME', [System.IO.Path]::Combine($userProfile, '.config', 'komorebi'), [PathType]::Directory)
   [EnvironmentVariablePathEntry]::new('NVIM_LOG_FILE', [System.IO.Path]::Combine($userProfile, '.cache', 'nvim', 'nvim.log'), [PathType]::File)
   [EnvironmentVariablePathEntry]::new('STARSHIP_CACHE', [System.IO.Path]::Combine($userProfile, '.cache', 'starship'), [PathType]::Directory)
