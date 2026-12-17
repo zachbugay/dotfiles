@@ -26,7 +26,7 @@ style = "bg:foreground fg:background"
 [os.symbols]
 CachyOS = "  "
 Macos = "  "
-Windows = " "
+Windows = "  "
 Ubuntu = " 󰕈 "
 
 [hostname]

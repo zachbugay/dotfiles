@@ -50,6 +50,7 @@ $myEnvironmentVariables = @(
   [EnvironmentVariablePathEntry]::new('KUBE_EDITOR', 'nvim', [PathType]::Other)
   [EnvironmentVariablePathEntry]::new('KOMOREBI_CONFIG_HOME', [System.IO.Path]::Combine($userProfile, '.config', 'komorebi'), [PathType]::Directory)
   [EnvironmentVariablePathEntry]::new('NVIM_LOG_FILE', [System.IO.Path]::Combine($userProfile, '.cache', 'nvim', 'nvim.log'), [PathType]::File)
+  [EnvironmentVariablePathEntry]::new('REX_CONFIG', [System.IO.Path]::Combine($userProfile, '.config', 'rex', 'init.lua'), [PathType]::File)
   [EnvironmentVariablePathEntry]::new('STARSHIP_CACHE', [System.IO.Path]::Combine($userProfile, '.cache', 'starship'), [PathType]::Directory)
   [EnvironmentVariablePathEntry]::new('STARSHIP_CONFIG', [System.IO.Path]::Combine($userProfile, '.config', 'starship', 'starship.toml'), [PathType]::File)
   [EnvironmentVariablePathEntry]::new('STARSHIP_CONFIG_DIR', [System.IO.Path]::Combine($userProfile, '.config', 'starship'), [PathType]::Directory)
