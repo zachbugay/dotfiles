@@ -1,4 +1,6 @@
 {{- if eq .chezmoi.os "linux" -}}
+{{- /* Ubuntu only */}}
+{{-   if eq .chezmoi.osRelease.id "ubuntu" -}}
 #!/usr/bin/env bash
 # set -e: Exit when any command returns a non-zero status.
 # set -u: Treats any reference to an undefined variable as an error.
@@ -57,4 +59,5 @@ if ! systemctl is-active --user --quiet docker.service; then
         dockerd-rootless-setuptool.sh install
 fi
 
+{{- end }}
 {{- end }}

@@ -1,4 +1,5 @@
 {{- if eq .chezmoi.os "linux" -}}
+{{- /* Windows only */}}
 {{-   if (.chezmoi.kernel.osrelease | lower | contains "microsoft") -}}
 #!/usr/bin/env bash
 
