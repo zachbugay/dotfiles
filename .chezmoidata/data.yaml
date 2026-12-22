@@ -99,6 +99,9 @@ distributions:
         - "glzr-io.zebar"
   cachyos:
     pacman:
+      - "azure-cli"
+      - "obsidian"
+      - "signal-desktop"
       - "zsync"
     brews:
       - "azure-dev"
@@ -117,9 +120,6 @@ distributions:
       - "tree-sitter-cli"
       - "xclip"
     casks:
-      - "azure-cli"
-      - "obsidian"
-      - "signal"
     headbrews:
       - "neovim"
       - "rustup"
