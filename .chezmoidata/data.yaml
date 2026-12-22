@@ -97,34 +97,6 @@ distributions:
     winget:
       id:
         - "glzr-io.zebar"
-  darwin:
-    brews:
-      - "azure-dev"
-      - "azurite"
-      - "colima"
-      - "copa"
-      - "cri-tools"
-      - "docker"
-      - "docker-credential-helper"
-      - "dotnet"
-      - "eza"
-      - "gcc"
-      - "hashicorp/tap/terraform"
-      - "ripgrep"
-      - "shellcheck"
-      - "sk"
-      - "tree-sitter-cli"
-      - "zsh"
-    headbrews:
-      - "neovim"
-      - "rustup"
-    casks:
-      - "azure-cli"
-      - "font-fira-code-nerd-font"
-      - "font-iosevka"
-      - "nikitabobko/tap/aerospace"
-      - "obsidian"
-      - "signal"
   cachyos:
     pacman:
       - "zsync"
@@ -154,6 +126,34 @@ distributions:
       - "zsh"
     curls:
       copilot: "curl -fsSL https://gh.io/copilot-install | bash"
+  darwin:
+    brews:
+      - "azure-dev"
+      - "azurite"
+      - "colima"
+      - "copa"
+      - "cri-tools"
+      - "docker"
+      - "docker-credential-helper"
+      - "dotnet"
+      - "eza"
+      - "gcc"
+      - "hashicorp/tap/terraform"
+      - "ripgrep"
+      - "shellcheck"
+      - "sk"
+      - "tree-sitter-cli"
+      - "zsh"
+    headbrews:
+      - "neovim"
+      - "rustup"
+    casks:
+      - "azure-cli"
+      - "font-fira-code-nerd-font"
+      - "font-iosevka"
+      - "nikitabobko/tap/aerospace"
+      - "obsidian"
+      - "signal"
   ubuntu:
     apt:
       - "build-essential"
