@@ -125,6 +125,35 @@ distributions:
       - "nikitabobko/tap/aerospace"
       - "obsidian"
       - "signal"
+  cachyos:
+    pacman:
+      - "zsync"
+    brews:
+      - "azure-dev"
+      - "azurite"
+      - "copa"
+      - "cri-tools"
+      - "dotnet"
+      - "docker-engine"
+      - "eza"
+      - "hashicorp/tap/terraform"
+      - "ripgrep"
+      - "rootlesskit"
+      - "shellcheck"
+      - "slirp4netns"
+      - "sk"
+      - "tree-sitter-cli"
+      - "xclip"
+    casks:
+      - "azure-cli"
+      - "obsidian"
+      - "signal"
+    headbrews:
+      - "neovim"
+      - "rustup"
+      - "zsh"
+    curls:
+      copilot: "curl -fsSL https://gh.io/copilot-install | bash"
   ubuntu:
     apt:
       - "build-essential"
