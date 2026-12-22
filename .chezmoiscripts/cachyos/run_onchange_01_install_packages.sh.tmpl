@@ -39,7 +39,7 @@ cask {{ . | quote -}}
 
 EOF
 
-# For anything that cannot be installed via apt, or brew
+# For anything that cannot be installed via pacman, or brew
 {{- range $binary, $command := .distributions.cachyos.curls }}
 if ! which {{ $binary }} >/dev/null 2>&1; then
         {{ $command }}
