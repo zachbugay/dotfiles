@@ -22,7 +22,7 @@ if ! which brew >/dev/null 2>&1; then
         exit 1
 fi
 
-{{- $brewPackages := concat .distributions.shared.packages .distributions.pacman.brews }}
+{{- $brewPackages := concat .distributions.shared.packages .distributions.cachyos.brews }}
 
 brew tap hashicorp/tap
 
