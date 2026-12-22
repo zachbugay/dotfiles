@@ -43,6 +43,9 @@ export SUDO_EDITOR='nvim'
 export EDITOR='nvim'
 export VISUAL='nvim'
 
+# Ripgrep
+export RIPGREP_CONFIG_PATH="${XDG_CONFIG_HOME}/ripgrep/ripgreprc"
+
 # Starship
 export STARSHIP_CONFIG="${XDG_CONFIG_HOME}/starship/starship.toml"
 export STARSHIP_CACHE="${XDG_CACHE_HOME}/starship"
