@@ -76,6 +76,7 @@ fpath=($ZDOTDIR/func $fpath)
 funcs=(
   up
   printpath
+  myprintenv
 )
 
 for func in $funcs; do
@@ -115,7 +116,6 @@ for plugin in $dockerPlugins; do
    ln -sfn $(brew --prefix)/opt/$plugin/bin/$plugin "${DOCKER_CONFIG}/cli-plugins/$plugin"
   fi
 done
-
 
 # TODO: Check if NVM exists. If so, then do this.
 # NVM has to already be installed for this to work.

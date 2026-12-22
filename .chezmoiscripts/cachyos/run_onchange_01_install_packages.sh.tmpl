@@ -54,9 +54,9 @@ fi
 
 dprint config update --global
 
-# if ! systemctl is-active --user --quiet docker.service; then
-#         dockerd-rootless-setuptool.sh install
-# fi
-#
+if ! systemctl is-active --user --quiet docker.service; then
+        dockerd-rootless-setuptool.sh install
+fi
+
 {{- end }}
 {{- end }}

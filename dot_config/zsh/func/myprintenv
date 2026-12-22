@@ -1,0 +1,10 @@
+#!/usr/bin/env zsh
+
+function myprintenv() {
+  # env -o separates each var by a null char.
+  # sort -z uses null char instead of new lines as the delimter for fields to be sorted
+  # tr replaces the nulls with newlines again.
+  env -0 | sort -z | tr '\0' '\n'
+}
+
+myprintenv "$@"
