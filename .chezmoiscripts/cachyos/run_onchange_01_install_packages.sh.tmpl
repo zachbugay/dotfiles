@@ -10,7 +10,7 @@ set -euo pipefail
 IFS=$'\n\t'
 
 sudo pacman -Syu --noconfirm &&
-        sudo pacman -S {{- range .distributions.cachyos.pacman }} {{ . }} {{- end }}
+        sudo pacman -S {{- range .distributions.cachyos.pacman }} {{ . }} {{- end }} --noconfirm
 
 if ! which brew >/dev/null 2>&1; then
         curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh | bash
