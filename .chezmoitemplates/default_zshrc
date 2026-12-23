@@ -95,9 +95,6 @@ source ${ZDOTDIR}/zaliases.zsh
 
 source <(sk --shell zsh)
 
-# NVM Node Version Manager
-export NVM_DIR="${XDG_CONFIG_HOME}/nvm"
-
 # DOTNET_ROOT for other apps to know I have dotnet.
 export DOTNET_ROOT="${HOMEBREW_PREFIX}/opt/dotnet/libexec"
 path+=(~/.dotnet/tools)
@@ -117,22 +114,24 @@ for plugin in $dockerPlugins; do
   fi
 done
 
-# TODO: Check if NVM exists. If so, then do this.
-# NVM has to already be installed for this to work.
-# A conditional that ensures nvm.sh is a file, and is not empty.
-# The Logical AND operator ensures subsequent commands will run only if the previous was successful.
-# The . (dot) command is the source command. It is used to execute commands from a file in the current shell.
-[ -s "${NVM_DIR}/nvm.sh" ] && . "${NVM_DIR}/nvm.sh"  # This loads nvm
-NVM_BASH_COMPLETION=""
-
-if which brew > /dev/null 2>&1; then
-  NVM_BASH_COMPLETION="${HOMEBREW_REPOSITORY}/opt/nvm/etc/bash_completion.d/nvm"
-else
-  NVM_BASH_COMPLETION="${NVM_DIR}/bash_completion"
+# Check if $NVM_DIR is set.
+if [[ ! -v "${NVM_DIR}" ]]; then
+  if [[ -s "${NVM_DIR}/nvm.sh" ]]; then
+    # This loads nvm, but only if it exists.
+    . "${NVM_DIR}/nvm.sh"
+    local nvm_bash_completion_path=""
+    if which brew > /dev/null 2>&1; then
+      # path if brew installed
+      nvm_bash_completion_path="${HOMEBREW_REPOSITORY}/opt/nvm/etc/bash_completion.d/nvm"
+    else
+      # path otherwise
+      nvm_bash_completion_path="${NVM_DIR}/bash_completion"
+    fi
+    if [[ -s "${nvm_bash_completion_path}" ]]; then
+      . "${nvm_bash_completion_path}"
+    fi
+  fi
 fi
-
-# Load nvm bash completion
-[ -s "${NVM_BASH_COMPLETION}" ] && . "${NVM_BASH_COMPLETION}"
 
 # Finally, activate the prompt.
 eval "$(starship init zsh)"
