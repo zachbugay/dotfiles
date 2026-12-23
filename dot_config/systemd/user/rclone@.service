@@ -1,5 +1,5 @@
-# User service for Rclone mounting
-#
+# User service for rclone mounting.
+
 # Place in ~/.config/systemd/user/
 # File must include the '@' (ex rclone@.service)
 # As your normal user, run
@@ -31,6 +31,16 @@ ExecStart= \
     --umask 022 \
     --allow-other \
     %i: %h/mnt/%i
+
+# Working
+rclone mount iCloud:Obsidian /mnt/rclone/iCloud/Obsidian --vfs-cache-mode full --vfs-refresh --vfs-read-ahead 1Gi --vfs-cache-min-free-space 10Gi --network-mode --cache-dir /home/zachbugay/.cache/rclone --dir-cache-time 2m --poll-interval 15s
+
+# New
+/home/linuxbrew/.linuxbrew/bin/rclone mount \
+  iCloud:Obsidian %h/mnt/rclone/iCloud/Obsidian --vfs-cache-mode full --vfs-refresh --vfs-read-ahead 1Gi --vfs-cache-min-free-space 10Gi --network-mode --cache-dir /home/zachbugay/.cache/rclone --dir-cache-time 2m --poll-interval 15s \
+  %i: %h/mnt/%i
+
+
 ExecStop=/bin/fusermount3 -u %h/mnt/%i
 
 [Install]

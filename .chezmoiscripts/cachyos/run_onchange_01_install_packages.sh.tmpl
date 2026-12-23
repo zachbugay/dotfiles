@@ -22,7 +22,7 @@ if ! which brew >/dev/null 2>&1; then
         exit 1
 fi
 
-{{- $brewPackages := concat .distributions.shared.packages .distributions.cachyos.brews }}
+{{- $brewPackages := concat .distributions.cachyos.brews }}
 
 brew tap hashicorp/tap
 
@@ -47,6 +47,8 @@ else
         echo "'{{ $binary }}' already installed! Skipping ..."
 fi
 {{- end }}
+
+# Set zsh as my shell.
 zshPath=$(which zsh)
 if [[ $SHELL != $zshPath ]]; then
         chsh --shell $(which zsh)
