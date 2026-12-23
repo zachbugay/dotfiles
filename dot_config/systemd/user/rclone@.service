@@ -5,7 +5,15 @@
 # As your normal user, run
 #   systemctl --user daemon-reload
 # You can now start/enable each remote by using rclone@<remote>
-#   systemctl --user enable --now rclone@dropbox
+#   systemctl --user enable --now rclone@iCloud
+#
+# Helpful docs: https://www.man7.org/linux/man-pages/man5/systemd.unit.5.html#SPECIFIERS
+# %h: user home directory
+# %i: instance name, the string between the first "@" and the type suffix (service).
+# %I: Unescaped instance name. Same as %i but with escaping undone.
+# %j Final component of the prefix. This is the string between the last "-" and the end of the prefix name. If there is no "-" this is the same as %p.
+# %J Unescaped final component of the prefix. Same as %j with escaping undone.
+# %p: prefix name. String before the first "@"
 
 [Unit]
 Description=rclone: Remote FUSE filesystem for cloud storage config %i
@@ -19,27 +27,31 @@ ExecStartPre=-/usr/bin/mkdir -p %h/mnt/%i
 ExecStart= \
   /usr/bin/rclone mount \
     --config=%h/.config/rclone/rclone.conf \
+    --cache-dir %h/.cache/rclone \
     --vfs-cache-mode full \
-    --vfs-cache-max-age 1h \
-    --vfs-cache-max-size 100G \
-    --buffer-size 1G \
-    --vfs-read-ahead 512M \
-    --dir-cache-time 5m \
-    --poll-interval 1m \
-    --log-level INFO \
-    --log-file /tmp/rclone-%i.log \
-    --umask 022 \
-    --allow-other \
+    --vfs-cache-max-age 1y \
+    --vfs-refresh \
+    --buffer-size 16Mi \
+    --vfs-read-ahead 1Gi \
+    --vfs-cache-min-free-space 10Gi \
+    --vfs-cache-poll-interval 1m \
+    --vfs-handle-caching 5s \
+    --dir-cache-time 2m \
+    --cache-info-age 6h \
+    --iclouddrive-service drive \
     %i: %h/mnt/%i
 
-# Working
-rclone mount iCloud:Obsidian /mnt/rclone/iCloud/Obsidian --vfs-cache-mode full --vfs-refresh --vfs-read-ahead 1Gi --vfs-cache-min-free-space 10Gi --network-mode --cache-dir /home/zachbugay/.cache/rclone --dir-cache-time 2m --poll-interval 15s
+# --network-mode only works on windows.
+# --poll-interval only works on DropBox, Google Drive, and One Drive (not iCloud)
+# --buffer-size is buffered in memory. buffer-size should not be set too large
+# --vfs-read-ahead is buffered on disk. vfs-read-ahead should be set large.
+#  --vfs-refresh reads all directories on the start.
+# VFS Directory Cache
+#
+#                --dir-cache-time duration   Time to cache directory entries for (default 5m0s)
+#                 --poll-interval duration    Time to wait between polling for changes. Must be smaller than dir-cache-time. Only on supported remotes. Set to 0 to disable (default 1m0s)
 
-# New
-/home/linuxbrew/.linuxbrew/bin/rclone mount \
-  iCloud:Obsidian %h/mnt/rclone/iCloud/Obsidian --vfs-cache-mode full --vfs-refresh --vfs-read-ahead 1Gi --vfs-cache-min-free-space 10Gi --network-mode --cache-dir /home/zachbugay/.cache/rclone --dir-cache-time 2m --poll-interval 15s \
-  %i: %h/mnt/%i
-
+#  iCloud:Obsidian %h/mnt/rclone/iCloud/Obsidian
 
 ExecStop=/bin/fusermount3 -u %h/mnt/%i
 
