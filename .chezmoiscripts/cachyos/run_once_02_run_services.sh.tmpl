@@ -11,11 +11,14 @@ set -euo pipefail
 IFS=$'\n\t'
 
 function run_services() {
+  echo "Running Services..."
+  {{- if has "docker" .distributions.cachyos.services }}
   if ! systemctl is-active --user --quiet docker.service; then
     echo "Running dockerd-rootless-setuptool.sh..."
     dockerd-rootless-setuptool.sh install
     echo "Done!"
   fi
+  {{- end }}
 }
 
 function main() {
@@ -26,3 +29,5 @@ function main() {
 main
 
 {{- end }}
+{{- end }}
+
