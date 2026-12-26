@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "\"Astro Docs\"": {
+      "tools": [
+        "*"
+      ],
+      "type": "http",
+      "url": "https://mcp.docs.astro.build/mcp",
+      "headers": {}
+    }
+  }
+}
