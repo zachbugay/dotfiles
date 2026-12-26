@@ -20,6 +20,14 @@
         "server",
         "start"
       ]
+    },
+    "Microsoft Learn": {
+      "tools": [
+        "*"
+      ],
+      "type": "http",
+      "url": "https://learn.microsoft.com/api/mcp",
+      "headers": {}
     }
   }
 }
