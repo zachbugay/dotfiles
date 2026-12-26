@@ -119,6 +119,7 @@ distributions:
       - "nvm"
       - "obsidian"
       - "openssl"
+      - "pnpm"
       - "rclone"
       - "ripgrep"
       - "rootlesskit"
