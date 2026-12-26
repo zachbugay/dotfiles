@@ -7,6 +7,19 @@
       "type": "http",
       "url": "https://mcp.docs.astro.build/mcp",
       "headers": {}
+    },
+    "Azure MCP": {
+      "tools": [
+        "*"
+      ],
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@azure/mcp@latest",
+        "server",
+        "start"
+      ]
     }
   }
 }
