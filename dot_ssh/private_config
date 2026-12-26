@@ -3,3 +3,9 @@ Host github.com
   User git
   IdentityFile ~/.ssh/personal-github
   IdentitiesOnly yes
+Host media.bugamestudios.com
+  Hostname media.bugamest udios.com
+  User zachbugay
+  IdentityFile ~/.ssh/personal-github
+  IdentitiesOnly yes
+
