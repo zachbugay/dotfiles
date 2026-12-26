@@ -108,6 +108,7 @@ distributions:
       - "fastfetch"
       - "fluxcd"
       - "git"
+      - "github-cli"
       - "helm"
       - "jq"
       - "k9s"
