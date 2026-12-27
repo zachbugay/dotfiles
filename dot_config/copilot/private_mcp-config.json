@@ -28,6 +28,17 @@
       "type": "http",
       "url": "https://learn.microsoft.com/api/mcp",
       "headers": {}
+    },
+    "css": {
+      "tools": [
+        "*"
+      ],
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "css-mcp"
+      ]
     }
   }
 }
