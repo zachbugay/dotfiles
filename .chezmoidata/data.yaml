@@ -110,6 +110,7 @@ distributions:
       - "git"
       - "github-cli"
       - "helm"
+      - "inotify-tools"
       - "jq"
       - "k9s"
       - "kubectl"

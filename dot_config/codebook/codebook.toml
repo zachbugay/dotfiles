@@ -4,7 +4,7 @@ dictionaries = ["en_us"]
 # Custom allowlist of words to ignore (case-insensitive)
 # Codebook will add words here when you select "Add to dictionary"
 # Default: []
-words = ["codebook", "rustc"]
+words = ["codebook", "rustc", "Bugay"]
 
 # List of glob patterns for paths to ignore when spell checking
 # Default: []
