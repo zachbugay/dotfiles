@@ -1,2 +1,6 @@
-{{- .user.email }} namespaces="git" {{ if eq .user.env "work" -}}{{- azureKeyVault "work-github-public-ssh-key" }}{{- else -}}{{- azureKeyVault "personal-github-public-ssh-key" -}}{{- end -}}
+{{- $keyName := "personal-github-public-ssh-key" -}}
+{{- if eq .user.env "work" -}}
+  {{- $keyName = "work-github-public-ssh-key" -}}
+{{- end -}}
+{{ .user.email }} namespaces="git" {{ azureKeyVault $keyName -}}
 
