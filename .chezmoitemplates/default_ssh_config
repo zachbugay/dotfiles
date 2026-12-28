@@ -8,12 +8,12 @@ Host *
 Host github.com
   Hostname github.com
   User git
-  IdentityFile ~/.ssh/personal-github
+  IdentityFile ~/.ssh/github
   IdentitiesOnly yes
 Host media.bugamestudios.com
   Hostname media.bugamestudios.com
   User zachbugay
-  IdentityFile ~/.ssh/personal-github
+  IdentityFile ~/.ssh/github
   IdentitiesOnly yes
 {{- if eq .chezmoi.os "windows" }}
 Host wsl

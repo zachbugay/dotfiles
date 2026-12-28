@@ -1,0 +1,6 @@
+{{- if eq .user.env "work" }}
+  {{- azureKeyVault "work-github-private-ssh-key" -}}
+{{- else }}
+  {{- azureKeyVault "personal-github-private-ssh-key" -}}
+{{- end}}
+

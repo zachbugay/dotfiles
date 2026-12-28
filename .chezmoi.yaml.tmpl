@@ -1,5 +1,6 @@
 {{- $email := promptStringOnce . "email" "Enter your email address" }}
 {{- $name := promptStringOnce . "name" "Enter your name" }}
+{{- $env := promptStringOnce . "env" "Environment? ['work', 'personal']"}}
 {{- if eq .chezmoi.os "windows" }}
 cd:
   command: "pwsh"
@@ -19,6 +20,7 @@ data:
   user:
     email: {{ $email | quote }}
     name: {{ $name | quote }}
+    env: {{ $env | quote }}
 azureKeyVault:
   defaultVault: "kv-toolbelt-dtx5zzl7i6e5"
 git:
