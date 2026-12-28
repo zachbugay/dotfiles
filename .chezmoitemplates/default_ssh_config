@@ -1,0 +1,25 @@
+Host *
+  # Store keys in the client when first using them.
+  AddKeysToAgent yes
+  # Make all sessions to the same host share a single connection
+  #ControlMaster auto
+  #ControlPersist 120
+  #ControlPath ~/.ssh/sockets/socket-%r@%h:%p
+Host github.com
+  Hostname github.com
+  User git
+  IdentityFile ~/.ssh/personal-github
+  IdentitiesOnly yes
+Host media.bugamestudios.com
+  Hostname media.bugamestudios.com
+  User zachbugay
+  IdentityFile ~/.ssh/personal-github
+  IdentitiesOnly yes
+{{- if eq .chezmoi.os "windows" }}
+Host wsl
+  HostName localhost
+  User {{ .chezmoi.username | splitList "\\" | last }}
+  IdentityFile ~/.ssh/local_wsl
+  IdentitiesOnly yes
+  Port 2222
+{{- end }}

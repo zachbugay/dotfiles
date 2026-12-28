@@ -3,6 +3,8 @@
   "indentWidth": 2,
   "lineWidth": 160,
   "newLineKind": "lf",
+  "quoteStyle": "preferDouble",
+  "semicolons": "always",
   "useTabs": false,
   "shebangs": {
     "#!/bin/sh": "sh",
@@ -10,24 +12,8 @@
     "#!/usr/bin/env zsh": "zsh",
     "#!/usr/bin/env deno run": "ts",
   },
-  "typescript": {
-    "quoteStyle": "preferDouble",
-    "semicolons": "always",
-  },
   "json": {
     "trailingCommas": "jsonc",
-  },
-  "malva": {
-    "quotes": "preferDouble",
-  },
-  "markup": {
-    "quotes": "double",
-  },
-  "yaml": {
-    "quotes": "preferDouble",
-  },
-  "stylua": {
-    "quoteStyle": "autoPreferDouble",
   },
   "plugins": [
     "npm:@dprint/typescript@0.104.2",
@@ -45,6 +31,5 @@
     "npm:@dprint/terraform@0.3.0",
     "https://plugins.dprint.dev/jolars/badness-v2.0.0.wasm",
     "npm:@dprint/stylua@0.4.0",
-    "npm:@dprint/rustfmt@0.7.1",
   ],
 }
