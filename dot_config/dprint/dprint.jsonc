@@ -31,5 +31,6 @@
     "npm:@dprint/terraform@0.3.0",
     "https://plugins.dprint.dev/jolars/badness-v2.0.0.wasm",
     "npm:@dprint/stylua@0.4.0",
+    "npm:@dprint/rustfmt@0.7.1"
   ],
 }
