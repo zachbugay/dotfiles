@@ -1,0 +1,44 @@
+{{- if eq .chezmoi.os "windows" }}
+#Requires -Version 7
+$ErrorActionPreference = 'Stop'
+
+$rclone = (Get-Command rclone.exe -CommandType Application).Source
+$remotes = @(& $rclone listremotes)
+if ($LASTEXITCODE -ne 0) {
+    throw 'Could not list rclone remotes.'
+}
+if ($remotes -cnotcontains 'iCloud:') {
+    exit 0
+}
+
+$user = [System.Security.Principal.WindowsIdentity]::GetCurrent().Name
+$cache = Join-Path $env:LOCALAPPDATA 'rclone'
+$log = Join-Path $env:LOCALAPPDATA 'rclone-mount.log'
+
+$arguments = @(
+    'mount iCloud: X:'
+    '--network-mode'
+    "--cache-dir `"$cache`""
+    '--vfs-cache-mode full'
+    '--vfs-cache-max-age 1y'
+    '--vfs-cache-min-free-space 10Gi'
+    '--vfs-write-back 30s'
+    '--vfs-read-ahead 1Gi'
+    '--vfs-refresh'
+    '--dir-cache-time 2m'
+    "-v --log-file `"$log`""
+) -join ' '
+
+$action = New-ScheduledTaskAction `
+    -Execute "$env:SystemRoot\System32\conhost.exe" `
+    -Argument "--headless `"$rclone`" $arguments"
+$trigger = New-ScheduledTaskTrigger -AtLogOn -User $user
+$principal = New-ScheduledTaskPrincipal -UserId $user -LogonType Interactive -RunLevel Limited
+$settings = New-ScheduledTaskSettingsSet `
+    -ExecutionTimeLimit ([TimeSpan]::Zero) `
+    -AllowStartIfOnBatteries `
+    -DontStopIfGoingOnBatteries
+
+Register-ScheduledTask -TaskName 'Rclone iCloud Mount' `
+    -Action $action -Trigger $trigger -Principal $principal -Settings $settings -Force
+{{- end }}
