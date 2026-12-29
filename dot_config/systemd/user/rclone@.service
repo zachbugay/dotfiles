@@ -24,22 +24,19 @@ Wants=network-online.target
 [Service]
 Type=notify
 ExecStartPre=-/usr/bin/mkdir -p %h/mnt/%i
-ExecStart= \
-  /usr/bin/rclone mount \
+ExecStart=/usr/bin/rclone mount \
     --config=%h/.config/rclone/rclone.conf \
     --cache-dir %h/.cache/rclone \
     --vfs-cache-mode full \
     --vfs-cache-max-age 1y \
-    --vfs-refresh \
-    --buffer-size 16Mi \
-    --vfs-read-ahead 1Gi \
     --vfs-cache-min-free-space 10Gi \
-    --vfs-cache-poll-interval 1m \
-    --vfs-handle-caching 5s \
+    --vfs-write-back 30s \
+    --vfs-read-ahead 1Gi \
+    --vfs-refresh \
     --dir-cache-time 2m \
-    --cache-info-age 6h \
-    --iclouddrive-service drive \
+    -v \
     %i: %h/mnt/%i
+
 
 # --network-mode only works on windows.
 # --poll-interval only works on DropBox, Google Drive, and One Drive (not iCloud)
