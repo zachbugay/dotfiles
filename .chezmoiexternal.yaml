@@ -3,13 +3,34 @@ nvim-config:
   url: "https://github.com/zachbugay/config-nvim"
   targetPath: ".config/nvim"
   refreshPeriod: "168h" # One Week
-copilot-skill-grug:
+agents-skill-grug:
   type: "git-repo"
   url: "https://github.com/nickperkins/grug-brain"
   targetPath: ".agents/skills/grug-brain"
   refreshPeriod: "168h" # One Week
-copilot-skill-karpathy:
+agents-skill-karpathy:
   type: "git-repo"
   url: "https://github.com/multica-ai/andrej-karpathy-skills"
   targetPath: ".agents/skills/andrej-karpathy-skills"
   refreshPeriod: "168h" # One Week
+agents-skills-stack:
+  type: "archive"
+  url: "https://github.com/cursor/plugins/archive/refs/heads/main.tar.gz"
+  include: ["*/pstack/skills/**"]
+  stripComponents: 3
+  targetPath: ".agents/skills/pstack"
+  refreshPeriod: "168h" # One week
+agents-skills-azure:
+  type: "archive"
+  url: "https://github.com/microsoft/azure-skills/archive/refs/heads/main.tar.gz"
+  include: ["*/skills/**"]
+  stripComponents: 2
+  targetPath: ".agents/skills/azure-skills"
+  refreshPeriod: "168h" # One week
+agents-agents-pstack:
+  type: "archive"
+  url: "https://github.com/cursor/plugins/archive/refs/heads/main.tar.gz"
+  include: ["*/pstack/agents/**"]
+  stripComponents: 3
+  targetPath: ".config/copilot/agents"
+  refreshPeriod: "168h"
